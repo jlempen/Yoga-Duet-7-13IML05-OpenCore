@@ -4,9 +4,13 @@
 ![OpenCore logo](https://github.com/acidanthera/OpenCorePkg/raw/master/Docs/Logos/OpenCore_with_text_Small.png)
 
 > [!WARNING]
-> ### Installing or upgrading to macOS Tahoe
+> ### Updating your EFI to my latest EFI folder on macOS Sequoia or Tahoe
+> 
+> If you installed `macOS Sequoia or Tahoe` with an earlier version of my EFI folder which required root patching with the `OCLP-Mod` utility and wish to update your EFI to my latest EFI which eliminates the need for a firmware downgrade and root patching, you <ins>**MUST**</ins> roll back the root patches before booting with the new EFI folder. Failing to do so will very likely result in a kernel panic on boot and thus an unbootable system! Please make sure you have a bootable USB stick with a backup of your working EFI folder on hand before proceeding with the update!
 >
-> As of January 2026, the Type Cover works in the installer and on the installed system, but it causes a kernel panic on restart, shutdown and when detaching and attaching the Type Cover to the Yoga Duet 7. While working on a fix, I recommend using an external USB keyboard and mouse to complete the upgrade or install of macOS Tahoe. It is abolutely possible to install or upgrade to Tahoe with the Type Cover attached, but keep in mind that you'll have to forcefully shutdown the Yoga Duet 7 everytime the installer attempts to reboot and hangs due to the kernel panic.
+> To roll back the root patches, open the `OCLP-Mod` app, click on the upper right option (the same button used to apply the root patches) and wait for the process to complete. Now you may reboot your SL3 with the latest and greatest EFI folder downloaded from this repository. Once everything is confirmed working, you can uninstall the `OCLP-Mod` app with the [official uninstaller](https://github.com/laobamac/OCLP-Mod/releases/download/3.1.9/OCLP-Mod-Uninstaller.pkg).
+> 
+> ### Installing or upgrading to macOS Tahoe
 > 
 > When  <ins>**upgrading**</ins> your existing installation to macOS Tahoe, you <ins>**MUST**</ins> log out of your `Apple Account` (iCloud) before proceeding with the upgrade. Furthermore make sure you <ins>**DESELECT**</ins> the option to enable `FileVault` disk encryption in the installer and do not sign into your `Apple Account` (iCloud) until the installer is done and you reach the desktop. Failing to do so will eventually encrypt your disk and prevent you from unlocking your disk with your password on restart.
 >
@@ -17,36 +21,35 @@
 > If you wish to enable `FileVault` disk encryption in macOS Tahoe, [carefully read the section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main#fixing-filevault-when-upgrading-to-macos-tahoe).
 
 ## Latest News
+* (20261225) Added [TGLDmic](https://github.com/labrouss/TGLDmic) to enable the internal digital microphone
+* (20261225) Added [VoodooUSBPTP](https://github.com/yuanshuai2017/VoodooUSBPTP) to fix the kernel panic on restart, shutdown and when attaching or detaching the folio keyboard on macOS Tahoe
+* (20261225) Use [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) to replace all [AirportItlwm](https://github.com/OpenIntelWireless) kexts for Tahoe, Sequoia, Sonoma and Ventura. No need for root patches on Tahoe and Sequoia any more!
+* (20261225) Use [IntelBTUnified](https://github.com/laguillo/IntelBTUnified) to replace all Bluetooth related kexts
 * (20260127) Added instructions to enable Wifi in the macOS Sequoia and Tahoe installer ([see section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main#enabling-the-intel-wireless-card-in-the-macos-sequoia-and-tahoe-installer)).
 * (20260115) Added the `apfs_aligned.efi` driver to fix `FileVault` when upgrading to macOS Tahoe ([see section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main#fixing-filevault-when-upgrading-to-macos-tahoe)).
-* (20260115) Added resources and instructions to enable `AirportItlwm.kext` on macOS Sequoia and Tahoe ([see section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main?tab=readme-ov-file#enabling-the-intel-wireless-card-in-macos-sequoia-and-tahoe)).
-* (20260115) Fixing audio in macOS Tahoe ([see section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main#fixing-audio-on-macos-tahoe)).
-* (20260115) With the stuff merged today, `macOS Tahoe` installs and runs quite nicely on the Yoga Duet 7. At the moment, restarting or shutting down the system will cause a kernel panic. Likewise when detaching and attaching the Type Cover.
-* (20260115) New Bluetooth fixes for `macOS Sequoia` and hopefully `macOS Tahoe` as well.
-* (20260115) Recent Linux distros such as `Fedora 43` should now appear in the OpenCore picker thanks to updated `btrfs_x64.efi` and `ext4_x64.efi` filesystem drivers.
 
 ## Software Specifications
 | Software         | Version                            |
 | ---------------- | ---------------------------------- |
 | Target OS        | Apple macOS 26 Tahoe, 15 Sequoia, 14 Sonoma and 13 Ventura |
-| OpenCore         | [MOD-OC v1.0.7](https://github.com/wjz304/OpenCore_NO_ACPI_Build/releases/download/1.0.7_ffbd7f5/OpenCore-Mod-1.0.7-RELEASE.zip) |
+| OpenCore         | [MOD-OC v1.0.9](https://github.com/wjz304/OpenCore_NO_ACPI_Build/releases/download/1.0.9_3ae03d9/OpenCore-Mod-1.0.9-RELEASE.zip) |
 | SMBIOS           | MacBookPro16,2 |
 | UEFI Firmware    | ERCN32WW |
 | SSD format       | APFS file system, GPT partition table |
 
 ## Abstract
-The Yoga Duet 7 13IML05 is a nearly perfect Hackintosh tablet. Its 13-inch display with a 16:10 aspect ratio similar to the MacBooks looks amazing, the Yoga Duet 7 sleeps and wakes quickly and the battery life is on par with an Intel MacBook Pro/Air. Only the internal microphone and the native media keys of the keyboard cover are non-functional. The latter may however be replaced by remapping the function keys, [see the section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore#remapping-the-media-keys-on-the-keyboard-cover).
+The Yoga Duet 7 13IML05 is a nearly perfect Hackintosh tablet. Its 13-inch display with a 16:10 aspect ratio similar to the MacBooks looks amazing, the Yoga Duet 7 sleeps and wakes quickly and the battery life is on par with an Intel MacBook Pro/Air.
 
 The Yoga Duet 7 13IML05 works great as a macOS tablet. It won't entirely replace an iPad or even an Android tablet, but once set up properly, macOS is actually quite a nice tablet OS and almost on par with the Windows tablet experience. All the fancy Trackpad gestures available on macOS work on the Touchscreen as well and are very smooth and reliable. Folding the removable keyboard cover behind the tablet disables the keyboard and trackpad and folding it to the laptop position again re-enables both of them.
-
-> [!TIP]
-> As the Type Cover causes a kernel panic on shutdown, reboot and when detaching or attaching it to the Yoga Duet 7, I highly recommend not to upgrade to macOS Tahoe for the time being. macOS Sequoia works great though.
 
 > [!TIP]
 > To boot from the USB stick containing the macOS installer, power on your Yoga Duet 7 13IML05 and press and hold the `F12 Key` as soon as the Lenovo logo is displayed, then choose the USB stick in the list.
 
 > [!IMPORTANT]
 > For macOS to be able to boot on the Yoga Duet 7 13IML05, the `Secure Boot` option  _**must be disabled**_ in the UEFI Settings.
+
+> [!IMPORTANT]
+> Samsung PM981 and PM991 SSDs are known to cause various kernel panics, as well as boot and hibernation issues. If you run into such problems, consider replacing the Samsung drive with an SSD from Kioxia or Western Digital. I've had no issues with the Kioxia BG4 and the Western Digital Black SN770M drives.
 
 > [!IMPORTANT]
 > Please be aware that all `PlatformInfo` and `SMBIOS` information was removed from the OpenCore `config.plist` file. Users will therefore need to generate their own `PlatformInfo` with [CorpNewt's GenSMBIOS tool](https://github.com/corpnewt/GenSMBIOS) before attempting to boot a Yoga Duet 7 13IML05 with this repository's EFI folder.
@@ -57,9 +60,7 @@ This repository is neither a howto nor an installation manual. Using these files
 ## Recommendations
 I recommend completely erasing the device's SSD by creating a new GPT partition table before attempting to install macOS, as it makes the installation process much easier. You may use any Linux live ISO with a partitioning tool such as `GParted` or `KPartition` to erase the SSD.
 
-`AirportItlwm-Ventura.kext`, `AirportItlwm-Sonoma140.kext`, `AirportItlwm-Sonoma144.kext` and `AirportItlwm-Sequoia-Tahoe.kext` from the [OpenIntelWireless repo](https://github.com/OpenIntelWireless/itlwm) are drivers required to enable the Wifi chip. This EFI will dynamically load the appropriate kext for macOS Ventura, Sonoma, Sequoia or Tahoe depending on the running kernel. No need to manually replace the kext file when updating your version of macOS. 
-
-In macOS Sequoia and Tahoe, you'll need to apply root patches with [Laobamac's OCLP-Mod Patcher](https://github.com/laobamac/OCLP-Mod/releases) once the OS is up and running in order to enable the Intel Wifi chip. [Head over to the instructions.](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main?tab=readme-ov-file#enabling-the-intel-wireless-card-in-macos-sequoia-and-tahoe).
+`ForbiddenItlwm-Ventura.kext`, `ForbiddenItlwm-Sonoma.kext`, `ForbiddenItlwm-Sequoia.kext` and `ForbiddenItlwm-Tahoe.kext` from the [retropineaple repo](https://github.com/retropineaple/ForbiddenItlwm) are drivers required to enable the Wifi chip. This EFI will dynamically load the appropriate kext for macOS Ventura, Sonoma, Sequoia or Tahoe depending on the running kernel. No need to manually replace the kext file when updating your version of macOS. 
 
 the `Itlwm.kext` driver and its companion app [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) are included but disabled in this EFI for those who prefer to connect to their Wifi network this way. You'll find the latest stable `HeliPort.dmg` in the [Tools folder](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/blob/main/Tools/HeliPort.dmg) of this repo.
 
@@ -113,6 +114,7 @@ This repository uses the unofficial OpenCore_NO_ACPI_Build fork of OpenCore by [
 - [x] Power and volume keys on the tablet
 - [x] Trackpad with native multi-touch gestures
 - [x] Touchscreen with native multi-touch gestures
+- [X] Native media keys on the folio keyboard
 - [x] Battery percentage and cycle count
 - [x] USB Type-C Power Delivery
 </details>
@@ -122,7 +124,6 @@ This repository uses the unofficial OpenCore_NO_ACPI_Build fork of OpenCore by [
   
 ## What needs some more work
 - [ ] MicroSD Card Reader
-- [ ] Native media keys on the keyboard cover
 - [ ] Accelerometers, gyroscope
 </details>
 
@@ -130,7 +131,6 @@ This repository uses the unofficial OpenCore_NO_ACPI_Build fork of OpenCore by [
   <summary>What will probably never work</summary>
   
 ## What will probably never work
-- [ ] Internal Microphone
 - [ ] IR Camera (Windows Hello)
 </details>
 
@@ -244,77 +244,18 @@ It's also a good idea to reset the NVRAM before rebooting into macOS. To do so, 
 </details>
 
 <details>
-  <summary>Enabling the Intel Wireless Card in macOS Sequoia and Tahoe</summary>
-  
-## Enabling the Intel Wireless Card in macOS Sequoia and Tahoe
-
-### Using the AirportItlwm.kext driver and root patching
-It is now possible to have Intel WiFi with native Airport features on macOS Sequoia and Tahoe by enabling the `AirportItlwm.kext` driver for macOS Ventura provided by [the OpenIntelWireless project](https://openintelwireless.github.io/). 
-
-`AirportItlwm.kext` uses Apple's IO80211Family. It provides certain Airport features but lacks stability compared with `itlwm.kext` due to the ambiguity of reverse engineering.
-
-To enable the `AirportItlwm.kext` driver, download and install the latest release of [Laobamac's OCLP-Mod Patcher](https://github.com/laobamac/OCLP-Mod/releases).
-
-Launch the OCLP-Mod Patcher, this may take a few seconds. As of January 2026, the tool is only available in Chinese.
-
-Now click on the upper right button to select the Root Patching option:
-<img width="712" height="443" alt="Screenshot 2026-01-10 at 00 43 16" src="https://github.com/user-attachments/assets/3af5464a-836b-4f71-a0fc-8ac8bd4af304" />
-
-Then click on the highlighted button or press Enter to start the patching process:
-<img width="712" height="443" alt="Screenshot 2026-01-10 at 00 46 51" src="https://github.com/user-attachments/assets/843687df-655f-47ea-bfc8-5b3f06681756" />
-
-Once the patching is done, click on the highlighted button or press Enter to close the tool and restart your computer. Your Intel wireless card should be working now.
-
-> [!IMPORTANT]
-> You'll need to repeat the above steps after every macOS update!
-
-### Using the Itlwm.kext driver
-`itlwm.kext` uses Apple's IOEthernet rather than IO80211. It is purely based on open-source resources, provides a stabler and faster performance, and the ability to unload on Kernels that use prelined kernel.
-
-To enable Intel WiFi with the `itlwm.kext` driver, open the `Kernel -> Add` tab in your `config.plist` file.
-
-Enable the following kext:
-```
-itlwm.kext
-```
-
-Then disable the following kexts:
-
-```
-IOSkywalkFamily.kext
-IO80211FamilyLegacy.kext
-IO80211FamilyLegacy.kext/Contents/PlugIns/AirPortBrcmNIC.kext
-AMFIPass.kext
-AirportItlwm-Sequoia-Tahoe.kext
-```
-
-Now head over to the `Kernel -> Block` tab and disable the `com.apple.iokit.IOSkywalkFamily` item.
-
-Then head over to the `NVRAM` tab, select the `7C436110-AB2A-4BBB-A880-FE41995C9F82` UUID and remove the `-amfipassbeta` argument from the `boot-args` key.
-
-Save and close the `config.plist` file and reboot your computer.
-
-Download and install the latest `HeliPort` Intel WiFi client for `itlwm` from [the OpenIntelWireless project](https://openintelwireless.github.io/HeliPort/#download).
-
-Add the `HeliPort` client to your login items and hide the macOS WiFi icon from the Menu Bar.
-</details>
-
-<details>
   <summary>Enabling the Intel Wireless Card in the macOS Sequoia and Tahoe installer</summary>
   
 ## Enabling the Intel Wireless Card in the macOS Sequoia and Tahoe installer
-To have working Wifi in the installer for macOS Sequoia or Tahoe, you'll need to disable the `AirportItlwm.kext` driver and use the `itlwm.kext` driver instead.
+To have working Wifi in the installer for macOS Sequoia or Tahoe, you'll need to disable the `ForbiddenItlwm.kext` driver and use the `itlwm.kext` driver instead.
 
 Open the `Kernel -> Add` tab in your `config.plist` file.
 
 Disable the following kexts:
 
 ```
-IOSkywalkFamily.kext
-IO80211FamilyLegacy.kext
-IO80211FamilyLegacy.kext/Contents/PlugIns/AirPortBrcmNIC.kext
-AMFIPass.kext
-AirportItlwm-Sequoia-Tahoe.kext
+ForbiddenItlwm-Tahoe.kext
+ForbiddenItlwm-Sequoia.kext
 ```
 
 Then enable the following kext:
@@ -323,35 +264,13 @@ Then enable the following kext:
 itlwm.kext
 ```
 
-Then head over to the `Kernel -> Block` tab and disable the following line:
-```
-com.apple.iokit.IOSkywalkFamily
-```
-
 Save and close the `config.plist` file.
 
 Then open the `info.plist` file inside the `itlwm.kext` and add the name and password for your Wifi network in the `ssid` and `password` fields. Save and close the file and reboot into the macOS installer. Your installer should automagically connect to your Wifi network now.
 
 <img width="930" height="771" alt="Image" src="https://github.com/user-attachments/assets/094a62e7-bb90-4d8b-a92e-57f7c4a4f682" />
 
-Once macOS Sequoia or Tahoe is up and running, you may switch back to the `AirportItlwm.kext` driver by reverting the changes you made above, then [follow my instructions](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main#enabling-the-intel-wireless-card-in-macos-sequoia-and-tahoe) to apply the root patches which enable the Intel Wifi chip.
-</details>
-
-<details>
-  <summary>Fixing audio on macOS Tahoe</summary>
-  
-## Fixing audio on macOS Tahoe
-
-### By root patching
-As Apple removed the `AppleHDA.kext` from macOS Tahoe, [Acidanthera's AppleALC.kext](https://github.com/acidanthera/AppleALC) won't work on macOS Tahoe out of the box and audio is broken. To fix this, simply run [Laobamac's OCLP-Mod Patcher](https://github.com/laobamac/OCLP-Mod/releases) a second time once you have [fixed the Intel wireless card](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main?tab=readme-ov-file#enabling-the-intel-wireless-card-in-macos-sequoia-and-tahoe) and Internet is working again. The reason for this is that the OCLP-Mod Patcher needs to download the Kernel Development Kit from Apple's servers in order to reinstall the `AppleHDA.kext` on your macOS Tahoe partition and to do so, it needs a working Internet connection. 
-
-### By installing the VoodooHDA audio driver
-Another way to get back the internal speakers and microphone on macOS Tahoe is to install [SergeySlice's VoodooHDA audio driver](https://github.com/CloverHackyColor/VoodooHDA) with [chris1111's convenient VoodooHDA-Tahoe installer](https://github.com/chris1111/VoodooHDA-Tahoe).
-Before installing the VoodooHDA driver, you need to disable the `AppleALC.kext` driver in your `config.plist` file under `Kernel -> Add` and reboot your computer.
-
-Then [grab the latest installer](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/blob/main/Sound%20Fix/VoodooHDA-Tahoe.pkg) from the Tools folder in my repository, launch the installer and follow the instructions.
-
-Once you're back in macOS Tahoe after a reboot, head over to `System Settings -> Sound -> Output & Input` and select the `Output` tab, then select `Speaker (Analog)` as your sound output device.
+Once macOS Sequoia or Tahoe is up and running, you may switch back to the `ForbiddenItlwm.kext` driver by reverting the changes you made above.
 </details>
 
 <details>
@@ -393,9 +312,11 @@ For those who want to play around with `AppleALC` on the Yoga Duet 7, you'll hav
 ### VoodooHDA
 [VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) is way easier to set up and works just fine. 
 
-Simply download, unzip and run my [VoodooHDA installer](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/blob/main/Sound%20Fix/VoodooHDA.zip). The installer will first ask for your password, then macOS will popup a notification asking you to allow the installation of a new kernel extension in the `Privacy & Security` pane of the `System Settings`. Then macOS will tell you it needs to reboot to enable the kernel extension. Agree to everything, reboot and you're done! 
+Simply download, unzip and run my [VoodooHDA installer](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/blob/main/Sound%20Fix/VoodooHDA.zip). The installer will first ask for your password, then macOS will popup a notification asking you to allow the installation of a new kernel extension in the `Privacy & Security` pane of the `System Settings`. Then macOS will tell you it needs to reboot to enable the kernel extension. Agree to everything, reboot and you're done!
 
 If for whatever reason you wish to uninstall the `VoodooHDA` driver, run the installer again, select "Uninstall", then reboot.
+
+On macOS Tahoe, you can [grab the latest installer](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/blob/main/Sound%20Fix/VoodooHDA-Tahoe.pkg) from the Tools folder in my repository, launch the installer and follow the instructions.
 
 As `VoodooHDA` will not switch automatically between the headphones jack and the internal speakers, you'll have to switch the output manually in the `Sound` pane of the `System Settings` or in the `Audio MIDI Setup` utility.
 
@@ -411,16 +332,18 @@ and drag the installer to the Terminal window, then press the "Enter" key. Make 
 </details>
 
 <details>
-   <summary>Remapping the media keys on the keyboard cover</summary>
+  <summary>Fixing the internal microphone</summary>
 
-## Remapping the media keys on the keyboard cover
-As the native media keys on the keyboard cover are not functional yet (I'm pretty sure they used to work in macOS Monterey), simply remap the media keys to the function keys or any other keys or key combinations using the excellent open source [Karabiner-Elements keyboard customizer](https://karabiner-elements.pqrs.org/).
+## Fixing the internal microphone
+### TGLDmic
+To enable the internal digital microphone, download and install the [TGLDmic Helper Tool](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/blob/main/Sound%20Fix/TGLDmic-0.5.0.pkg). The required `TGLDmic.kext` is already enabled in the EFI folder of this repository.
+</details>
 
-The `Mic Mute` (F4) and `Airplane Mode` (F8) keys do not emit any keycode. However, all the other native media keys emit keycodes that are seen by the `Karabiner-EventViewer`. `Mute` (F1), `Volume Down` (F2), `Volume Up` (F3), `Brightness Down` (F5), `Brightness Up` (F6) and `Calculator` (F12) emit a `consumer_key_code` and the remaining keys emit keycodes which emulate various key combinations. 
+<details>
+   <summary>Enabling the media keys on the folio keyboard cover</summary>
 
-The keys emitting key combinations are most certainly remappable, but as they are of no use to me, I haven't bothered to try yet. Moreover, the keys emitting a `consumer_key_code` should also be remappable, but somehow it doesn't seem to work. [The issue](https://github.com/pqrs-org/Karabiner-Elements/issues/3374#issuecomment-2491381424) is referenced in the `Karabiner-Elements` GitHub repo.
-
-For some odd reason, all the native media keys on the keyboard cover start working just fine if you also enable the `Duet 7 USB Composite Device (SIPODEV)` trackpad in the `Devices` section of `Karabiner-Elements`. However, this makes the trackpad go totally crazy and I haven't been able to find a way to fix this problem. There must be some compatibility issue between `VoodooI2C.kext` and/or `VoodooI2CHID.kext` and the `Karabiner DriverKit VirtualHIDPointing 1.8.0 (pqrs.org)` driver installed by `Karabiner-Elements`. [This issue](https://github.com/pqrs-org/Karabiner-Elements/issues/4041) is also referenced in the `Karabiner-Elements` GitHub repo.
+## Enabling the media keys on the folio keyboard cover
+To enable the media keys on the folio keyboard cover, download and install my YogaMediaKeys helper.
 </details>
 
 <details>
@@ -471,7 +394,7 @@ The most convenient way to show/hide the On-Screen Keyboard when using the Yoga 
 ## Fixing broken Bluetooth on Wake from Hibernation
 After the device wakes up from Hibernation, Bluetooth may be broken / unable to connect.
 
-A very simple fix for this issue is to [download and install Bluesnooze](https://github.com/odlp/bluesnooze). Launch the app, enable `Launch at login` and you're done!
+A very simple fix for this issue is to [download and install Bluesnooze](https://github.com/mre/bluesnooze). Launch the app, enable `Launch at login` and you're done!
 </details>
 
 <details>
