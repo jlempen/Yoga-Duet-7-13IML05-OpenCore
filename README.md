@@ -4,18 +4,11 @@
 ![OpenCore logo](https://github.com/acidanthera/OpenCorePkg/raw/master/Docs/Logos/OpenCore_with_text_Small.png)
 
 > [!WARNING]
-> ## Updating your EFI to my latest EFI folder on macOS Sequoia or Tahoe
+> ### Updating your EFI to my latest EFI folder on macOS Sequoia or Tahoe
 > When updating your EFI folder to my latest version, you <ins>**MUST**</ins> follow the [instructions here](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore#updating-your-efi-to-my-latest-efi-folder-on-macos-sequoia-or-tahoe-1).
 > 
 > ### Installing or upgrading to macOS Tahoe
-> 
-> When  <ins>**upgrading**</ins> your existing installation to macOS Tahoe, you <ins>**MUST**</ins> log out of your `Apple Account` (iCloud) before proceeding with the upgrade. Furthermore make sure you <ins>**DESELECT**</ins> the option to enable `FileVault` disk encryption in the installer and do not sign into your `Apple Account` (iCloud) until the installer is done and you reach the desktop. Failing to do so will eventually encrypt your disk and prevent you from unlocking your disk with your password on restart.
->
-> If `FileVault` disk encryption is enabled in your existing installation of macOS and you wish to keep it enabled in macOS Tahoe, then [carefully read the section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main#fixing-filevault-when-upgrading-to-macos-tahoe) before proceeding with the upgrade.
->
-> When doing a <ins>**clean install**</ins> of macOS Tahoe, make sure you <ins>**DESELECT**</ins> the option to enable `FileVault` disk encryption in the installer and do not sign into your `Apple Account` (iCloud) until the installer is done and you reach the desktop. Failing to do so will eventually encrypt your disk and prevent you from unlocking your disk with your password on restart.
->
-> If you wish to enable `FileVault` disk encryption in macOS Tahoe, [carefully read the section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main#fixing-filevault-when-upgrading-to-macos-tahoe).
+> When  <ins>**upgrading**</ins> your existing installation to macOS Tahoe, you <ins>**MUST**</ins> follow the [instructions here](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore#installing-or-upgrading-to-macos-tahoe-1).
 
 ## Latest News
 * (20261225) Added [TGLDmic](https://github.com/labrouss/TGLDmic) to enable the internal digital microphone
