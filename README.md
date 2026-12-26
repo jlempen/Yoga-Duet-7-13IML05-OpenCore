@@ -124,7 +124,6 @@ This repository uses the unofficial OpenCore_NO_ACPI_Build fork of OpenCore by [
   
 ## What needs some more work
 - [ ] MicroSD Card Reader
-- [ ] Accelerometers, gyroscope
 </details>
 
 <details>
@@ -343,7 +342,9 @@ To enable the internal digital microphone, download and install the [TGLDmic Hel
    <summary>Enabling the media keys on the folio keyboard cover</summary>
 
 ## Enabling the media keys on the folio keyboard cover
-To enable the media keys on the folio keyboard cover, download and install my YogaMediaKeys helper.
+To enable the media keys on the folio keyboard cover, download and install my [DuetMediaKeys helper](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/blob/main/Media%20Keys%20Fix/DuetMediaKeys.zip).
+
+At the moment, this helper tool fixes the main `Mute`, `Volume Down`, `Volume Up`, `Brightness Down` and `Brightness Up` keys. The `F4` key opens `Spotlight Search` like on a real Mac and `F12` opens the `Calculator`. 
 </details>
 
 <details>
